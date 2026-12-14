@@ -2,4 +2,3 @@ target/
 crates/factory_shell/dist/
 
 .DS_Store
-.ward-run-provenance.json
