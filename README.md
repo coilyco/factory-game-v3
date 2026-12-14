@@ -5,15 +5,14 @@ Runtime art lives with the viewer in `crates/factory_shell/assets/`.
 
 ## Validation
 
-Run the lightweight migration baseline through ward:
+Run the lightweight migration baseline:
 
 ```bash
 just test
 ```
 
 That verb runs the repo's pre-commit baseline and Rust workspace tests with a
-bounded timeout. CI calls the same bounded script directly because ward repo
-verbs require a tracked branch.
+bounded timeout. CI calls the same bounded script directly.
 
 The headless Rust slice can also run directly:
 
@@ -39,7 +38,7 @@ Source CI builds the repo-root Dockerfile and publishes
 The image packages the Trunk-built Wasm bundle behind unprivileged nginx.
 `coilyco/deploy` owns the public chart and rollout.
 
-Validate the image locally through Ward:
+Validate the image locally:
 
 ```bash
 just check-publish

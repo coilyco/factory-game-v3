@@ -43,8 +43,8 @@ repo keeps its proofs.
 
 ## Commands
 
-- Route dev commands through ward.
-- `just test` is the gate: the pre-commit baseline plus the Rust workspace tests, under a bounded timeout. CI calls `bash scripts/test-gate.sh` directly because repo verbs require a tracked branch.
+- Route dev commands through `just`.
+- `just test` is the gate: the pre-commit baseline plus the Rust workspace tests, under a bounded timeout. CI calls `bash scripts/test-gate.sh` directly.
 - `just cargo-run` runs a headless scenario, `play` the compact loop over line-oriented JSON, `shell-run` the native viewer, `shell-serve` and `shell-build-web` the browser bundle, `image-build` and `check-publish` the deploy surface, `v2-liveness` the sustained-operation proof.
 - Enumerate the full set in the [`justfile`](justfile), and add a verb there before invoking it.
 
