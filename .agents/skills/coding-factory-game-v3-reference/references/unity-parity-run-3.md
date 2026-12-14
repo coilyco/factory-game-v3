@@ -1,6 +1,6 @@
 # Unity parity unattended run, part 3
 
-Contract: [Forgejo issue 37](https://forgejo.coilysiren.me/coilyco-gaming/factory-game-v3/issues/37)
+Contract: Forgejo issue 37 (coilyco-gaming/factory-game-v3#37)
 
 ### 2026-07-29 - automatic power-line audit
 
