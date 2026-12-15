@@ -32,4 +32,8 @@ Reference files live in the
 [coding-factory-game-v3-reference](../.agents/skills/coding-factory-game-v3-reference/SKILL.md)
 skill:
 
+- [unity-parity.md](../.agents/skills/coding-factory-game-v3-reference/references/unity-parity.md) - per-area parity detail.
+- [unity-feature-audit.md](../.agents/skills/coding-factory-game-v3-reference/references/unity-feature-audit.md) - source-level audit.
+- [csharp-decommission.md](../.agents/skills/coding-factory-game-v3-reference/references/csharp-decommission.md) - file-to-Rust proof.
+- [unity-decommission-plan.md](../.agents/skills/coding-factory-game-v3-reference/references/unity-decommission-plan.md) - gate order.
 - [unity-parity-run.md](../.agents/skills/coding-factory-game-v3-reference/references/unity-parity-run.md) - the unattended run journal.
