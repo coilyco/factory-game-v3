@@ -2,7 +2,7 @@
 
 Git history retains the Unity reference. Rust covers retained contracts in the
 component audit and exercises them together at 50x50 scale. See
-[unity-feature-audit.md](unity-feature-audit.md) and [v2-world.md](v2-world.md).
+[unity-feature-audit.md](unity-feature-audit.md).
 
 ## Current parity
 

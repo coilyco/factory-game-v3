@@ -44,5 +44,4 @@ That evaluation happened. The accepted runtime sprites were pulled into
 `crates/factory_shell/assets/factory/`, and the rest of the tree was removed in
 a later pass, because Bevy cannot read Unity scenes, materials, shader graphs,
 ShaderLab shaders, or TextMesh Pro. Git history and the LFS objects on the
-canonical remote retain every original image. See
-[factory-art.md](factory-art.md).
+canonical remote retain every original image.
