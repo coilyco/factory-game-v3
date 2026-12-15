@@ -30,8 +30,3 @@ and branch from the format in [compact-persistence.md](compact-persistence.md).
 tick, then a `{"summary", "liveness"}` object. `--summary-only` skips per-tick
 snapshots with identical state, and `--exhaust-batteries-at <tick>` zeros
 non-generator batteries for the recovery proof in [v3-worlds.md](v3-worlds.md).
-
-Full text:
-[headless-play.md](../.agents/skills/coding-factory-game-v3-reference/references/headless-play.md)
-and
-[headless-runner.md](../.agents/skills/coding-factory-game-v3-reference/references/headless-runner.md).

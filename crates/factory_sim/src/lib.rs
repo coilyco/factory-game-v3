@@ -1862,7 +1862,7 @@ impl GameState {
         .sum::<usize>()
       + power_intents;
     // Stalled and finished both read as idle_ticks alone, so name the one the
-    // world can never clear by itself. See docs/stranded-products.md.
+    // world can never clear by itself.
     let consumed: std::collections::BTreeSet<ItemId> = self
       .world
       .factories

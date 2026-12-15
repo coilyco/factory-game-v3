@@ -31,8 +31,3 @@ builds a power line to the central grid, and joins battery balancing.
 
 Snapshots, metrics, events, and the viewer expose claims, generators, and link
 paths. Per-generator fuel and output separate the two plants.
-
-Full text:
-[deployment-radar.md](../.agents/skills/coding-factory-game-v3-reference/references/deployment-radar.md)
-and
-[remote-coal-plants.md](../.agents/skills/coding-factory-game-v3-reference/references/remote-coal-plants.md).

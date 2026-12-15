@@ -34,6 +34,4 @@ of a document. Every field is an ordered collection, so a save is byte-stable.
 Any change to `CompactGame`'s serialized shape bumps `COMPACT_SAVE_VERSION` in
 the same commit.
 
-Full text:
-[compact-persistence.md](../.agents/skills/coding-factory-game-v3-reference/references/compact-persistence.md).
 See also [compact-first-playable.md](compact-first-playable.md).
