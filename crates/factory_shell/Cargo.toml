@@ -3,8 +3,6 @@ name = "factory_shell"
 version = "0.1.0"
 edition = "2021"
 
-# Deployable Bevy viewer. Simulation authority stays in factory_sim, while
-# this crate projects immutable snapshots into native and Wasm surfaces.
 [dependencies]
 bevy = "0.19"
 factory_content = { path = "../factory_content" }

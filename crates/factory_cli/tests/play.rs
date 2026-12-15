@@ -1,7 +1,6 @@
 use std::io::Write;
 use std::process::{Command, Stdio};
 
-/// Feed request lines to `play` and collect one parsed response per line.
 fn session(args: &[&str], requests: &[&str]) -> Vec<serde_json::Value> {
   let mut child = Command::new(env!("CARGO_BIN_EXE_factory_cli"))
     .arg("play")

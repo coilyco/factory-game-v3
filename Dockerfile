@@ -1,7 +1,4 @@
 # syntax=docker/dockerfile:1.7
-# -----------------------------------------------------------------------------
-# Stage 1: build the factory_shell Bevy app -> Wasm static bundle via trunk.
-# -----------------------------------------------------------------------------
 FROM rust:1.97-bookworm AS builder
 
 ARG TRUNK_VERSION=0.21.14
@@ -52,13 +49,9 @@ RUN touch crates/*/src/*.rs \
  && cd crates/factory_shell \
  && trunk build
 
-# -----------------------------------------------------------------------------
-# Stage 2: unprivileged nginx serving the built bundle.
-# -----------------------------------------------------------------------------
 # Self-contained serving image on the coilyco-bridge/deploy static-site
 # precedent: nginx-unprivileged, uid 101, listens on 8080,
-# TLS terminated upstream by traefik + cert-manager. Source CI publishes the
-# git-sha image. The deploy repo owns rollout.
+# TLS terminated upstream by traefik + cert-manager.
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf

@@ -680,7 +680,7 @@ pub struct LivenessSummary {
   pub power_links: usize,
   pub power_line_cells: usize,
   // Jammed output no recipe in this world can ask for. A stalled run is
-  // otherwise indistinguishable from a finished one. See docs/stranded-products.md.
+  // otherwise indistinguishable from a finished one.
   pub stranded_products: Vec<String>,
 }
 

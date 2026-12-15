@@ -4,7 +4,7 @@
 //! adapter, so a browser exposes nothing to a screen reader and nothing to
 //! query. This module builds a real DOM surface beside the canvas: focusable
 //! controls, and the world state as text. Native builds keep AccessKit and
-//! compile this away. See docs/accessible-play.md.
+//! compile this away.
 
 use crate::{ControlAction, ToolMode};
 use factory_sim::{CompactSnapshot, GridPosition};
@@ -20,7 +20,6 @@ pub enum Command {
   Focus(GridPosition),
 }
 
-/// One frame of world state, flattened for the text projection.
 #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 pub struct Report<'a> {
   pub snapshot: &'a CompactSnapshot,
@@ -36,7 +35,7 @@ pub struct Report<'a> {
 pub const LOG_LIMIT: usize = 6;
 
 /// Most ticks emit nothing, so the current tick alone blanks the region a
-/// moment after it speaks. See docs/accessible-play.md.
+/// moment after it speaks.
 pub fn remember(log: &mut Vec<String>, events: &[String]) {
   log.extend(events.iter().cloned());
   if log.len() > LOG_LIMIT {
@@ -131,7 +130,6 @@ fn has_road_frontage(snapshot: &CompactSnapshot, cell: GridPosition) -> bool {
   })
 }
 
-/// The world inventory a sighted player reads off the map in one glance.
 pub fn world_lines(snapshot: &CompactSnapshot) -> Vec<String> {
   let mut lines = vec![format!(
     "World {}x{}, warehouse at {},{}.",

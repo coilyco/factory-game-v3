@@ -60,15 +60,15 @@ fn main() {
             resolution: (1180, 720).into(),
             fit_canvas_to_parent: true,
             // The page owns the layout so the accessible panel can sit beside
-            // the canvas instead of under it. See docs/accessible-play.md.
+            // the canvas instead of under it.
             #[cfg(target_arch = "wasm32")]
             canvas: Some("#fg-canvas".into()),
             ..default()
           }),
           ..default()
         })
-        // The shell ships no .meta sidecars. See docs/factory-art.md for why
-        // the probe is skipped rather than answered.
+        // The shell ships no .meta sidecars, so the probe is skipped rather than
+        // answered.
         .set(AssetPlugin {
           meta_check: AssetMetaCheck::Never,
           ..default()
@@ -967,7 +967,7 @@ fn handle_pointer_edits(
 const PAUSED_WAIT: Duration = Duration::from_secs(5);
 
 /// A paused native shell idles instead of burning a core on an unchanged
-/// frame. The browser is excluded: see docs/accessible-play.md.
+/// frame. The browser is excluded.
 fn pacing_for(paused: bool) -> WinitSettings {
   if !paused || cfg!(target_arch = "wasm32") {
     return WinitSettings::game();
@@ -982,8 +982,6 @@ fn install_accessible_surface() {
   a11y::install();
 }
 
-/// The accessible surface never decides anything. It lands in the same host
-/// paths the pointer and keyboard surfaces use.
 fn apply_accessible_commands(
   mut host: ResMut<SimHost>,
   mut view: ResMut<PlayerView>,

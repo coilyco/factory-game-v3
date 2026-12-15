@@ -30,11 +30,3 @@ bounded grid extension now prevent that deadlock.
 The gate proves 150 post-cutoff ticks, not infinite steady state or .NET
 parity. Three authored 50x50 worlds that nothing simulated were removed in
 `teable:coilyco-gaming/factory-game-v3#7041`.
-
-Full text, with measured totals and timings, in the
-[coding-factory-game-v3-reference](../.agents/skills/coding-factory-game-v3-reference/SKILL.md)
-skill:
-[v2-world.md](../.agents/skills/coding-factory-game-v3-reference/references/v2-world.md),
-[v2-liveness.md](../.agents/skills/coding-factory-game-v3-reference/references/v2-liveness.md),
-and
-[v3-worlds.md](../.agents/skills/coding-factory-game-v3-reference/references/v3-worlds.md).

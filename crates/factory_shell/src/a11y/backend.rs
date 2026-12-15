@@ -1,5 +1,5 @@
 //! Browser half of the accessible surface. Builds the control DOM once, then
-//! projects each snapshot into it as text. See docs/accessible-play.md.
+//! projects each snapshot into it as text.
 
 use super::{describe_cell, summary_line, world_lines, Command, Report};
 use crate::{ControlAction, ToolMode};
@@ -27,7 +27,7 @@ struct Nodes {
 }
 
 /// The last text written to each region. Publishing runs every frame, and a
-/// region rewritten that often is announced that often. See the docs page.
+/// region rewritten that often is announced that often.
 #[derive(Default)]
 struct Published {
   status: String,
