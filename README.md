@@ -27,9 +27,6 @@ one request per line in and one response per line out:
 just play
 ```
 
-See [docs/headless-play.md](docs/headless-play.md) for the request and
-response shapes.
-
 ## Deployment
 
 Source CI builds the repo-root Dockerfile and publishes
@@ -48,18 +45,9 @@ just image-build
 ## Inventory
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the current feature inventory and migration surface.
-See [docs/unity-parity.md](docs/unity-parity.md) for the source-level gameplay
-audit, [docs/v3-worlds.md](docs/v3-worlds.md) for the retained game-scale fixtures, and
-[docs/deployment-radar.md](docs/deployment-radar.md) for autonomous target
-claims. Remote power expansion is covered in
-[docs/deployment-radar.md](docs/deployment-radar.md), and the post-starter
-power proof is in [docs/v3-worlds.md](docs/v3-worlds.md).
-The compact player-loop contract is in
-[docs/compact-first-playable.md](docs/compact-first-playable.md).
 
 ## See also
 
 - [AGENTS.md](AGENTS.md)
 - [docs/FEATURES.md](docs/FEATURES.md)
 - [justfile](justfile)
-- [docs/features-release-tooling.md](docs/features-release-tooling.md)

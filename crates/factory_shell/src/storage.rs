@@ -2,7 +2,7 @@
 //!
 //! This module moves an opaque string to and from the platform's storage. It
 //! never inspects the string. `factory_sim` owns the save format, its version,
-//! and every validation decision. See docs/compact-persistence.md.
+//! and every validation decision.
 
 /// Storage key on wasm, and the file basename on native.
 const SAVE_SLOT: &str = "factory-game-v3.compact-save";

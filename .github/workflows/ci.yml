@@ -1,4 +1,4 @@
-# Repo gate on a hosted runner (public repo, COI-3096). The setup-ci SHA pin is shared
+# Repo gate on a hosted runner (public repo). The setup-ci SHA pin is shared
 # with the rest of the fleet.
 name: ci
 

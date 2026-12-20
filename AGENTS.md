@@ -4,7 +4,7 @@ ward:
 ---
 # Agent instructions
 
-This repo is the factory-game-v3 Rust/Bevy factory game. The Unity-to-Rust migration is complete: the C# surface and the Unity asset tree are both gone, recorded in [docs/unity-parity.md](docs/unity-parity.md). Runtime art the game actually uses lives in the crate that renders it.
+This repo is the factory-game-v3 Rust/Bevy factory game. The Unity-to-Rust migration is complete: the C# surface and the Unity asset tree are both gone. Runtime art the game actually uses lives in the crate that renders it.
 
 ## Scope
 
@@ -14,7 +14,6 @@ This repo is the factory-game-v3 Rust/Bevy factory game. The Unity-to-Rust migra
 
 ## Project shape
 
-- `crates/` holds the Rust workspace: `factory_content` (catalog), `factory_sim` (authority), `factory_cli` (headless runner), `factory_shell` (Bevy viewer, native and Wasm).
 - `scripts/` holds the test gate, the Trunk web build, and the trusted image publisher. `Dockerfile` and `nginx.conf` build and serve the browser bundle.
 - `README.md`, `AGENTS.md`, `docs/FEATURES.md`, and the `justfile` are the repo-local baseline trio plus command surface.
 
@@ -50,10 +49,8 @@ repo keeps its proofs.
 
 ## Validation
 
-- Run `just test` for the repo baseline, including the Rust workspace.
 - Run `just image-build` when changing the web image or publish workflow.
 - Run `just check-publish` when changing the OCI publisher.
-- Run `pre-commit run --all-files` before committing.
 - Keep [README.md](README.md), this file, and [docs/FEATURES.md](docs/FEATURES.md) in sync when the repo surface changes.
 
 ## Safety
@@ -99,7 +96,7 @@ The fleet runs one lane, and it authorizes the agent end to end. Pushing straigh
 <!-- END managed by agentic-os/scripts/apply-git-workflow.py -->
 
 - Prefer the smallest local exclusion that makes the managed hooks reflect the real repo surface.
-- Bump `COMPACT_SAVE_VERSION` in the same commit that changes the compact save shape. See [docs/compact-persistence.md](docs/compact-persistence.md).
+- Bump `COMPACT_SAVE_VERSION` in the same commit that changes the compact save shape.
 
 ## Checkout residency
 
@@ -115,4 +112,3 @@ switching tasks, or ending a session. The remote is the only durable artifact.
 - [README.md](README.md)
 - [docs/FEATURES.md](docs/FEATURES.md)
 - [`justfile`](justfile)
-- [docs/features-release-tooling.md](docs/features-release-tooling.md)

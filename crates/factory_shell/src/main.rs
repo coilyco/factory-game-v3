@@ -207,7 +207,6 @@ impl SimHost {
 
   fn restore_or_start() -> (CompactGame, String) {
     // An unreadable save never blocks play, and its slot is left intact.
-    // See docs/compact-persistence.md.
     match storage::load().map(|raw| CompactGame::from_save_string(&raw)) {
       Some(Ok(game)) => (game, "Restored your last session.".into()),
       Some(Err(error)) => (

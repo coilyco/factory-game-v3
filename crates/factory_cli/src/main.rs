@@ -94,7 +94,7 @@ fn run() -> Result<(), String> {
 }
 
 /// One request line in, one response line out, so a driver never has to guess
-/// how many lines an action produced. See docs/headless-play.md.
+/// how many lines an action produced.
 fn play(load: Option<PathBuf>, save: Option<PathBuf>, max_ticks: u64) -> Result<(), String> {
   let mut game = match load {
     Some(path) => {
