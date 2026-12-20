@@ -682,6 +682,8 @@ pub struct LivenessSummary {
   // Jammed output no recipe in this world can ask for. A stalled run is
   // otherwise indistinguishable from a finished one.
   pub stranded_products: Vec<String>,
+  // Input no live source mines and no factory here makes, so it never arrives.
+  pub unsuppliable_inputs: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
