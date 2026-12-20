@@ -24,7 +24,7 @@ fn session(args: &[&str], requests: &[&str]) -> Vec<serde_json::Value> {
 }
 
 /// Roads reaching the iron deposit at 2,2, then a factory with frontage on
-/// them. Trucks traverse road cells only. See docs/headless-play.md.
+/// them. Trucks traverse road cells only.
 fn iron_route() -> Vec<String> {
   let mut requests: Vec<String> = (2..=8)
     .rev()

@@ -28,7 +28,7 @@ impl fmt::Display for ItemId {
 
 impl<'de> Deserialize<'de> for ItemId {
   // The inner &'static str cannot borrow from runtime input, so a saved id is
-  // resolved back to its interned constant. See docs/compact-persistence.md.
+  // resolved back to its interned constant.
   fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
   where
     D: Deserializer<'de>,

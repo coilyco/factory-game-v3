@@ -243,7 +243,7 @@ impl CompactGame {
   pub const WAREHOUSE_POSITION: GridPosition = GridPosition { x: 8, y: 8 };
 
   // Persistence is string in, string out so the format stays testable without
-  // a browser. See docs/compact-persistence.md.
+  // a browser.
   pub fn to_save_string(&self) -> Result<String, CompactSaveError> {
     let envelope = CompactSaveRef {
       version: COMPACT_SAVE_VERSION,
