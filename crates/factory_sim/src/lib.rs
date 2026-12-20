@@ -1880,6 +1880,24 @@ impl GameState {
       .into_iter()
       .map(|item| item.to_string())
       .collect();
+    // The mirror case: an input no source here can mine and no factory here
+    // makes. The factory starves empty rather than jamming full (COI-1108).
+    let made: std::collections::BTreeSet<ItemId> = self
+      .world
+      .factories
+      .iter()
+      .map(|factory| factory.production.recipe.output_item)
+      .collect();
+    let unsuppliable_inputs: Vec<String> = consumed
+      .iter()
+      .filter(|item| !made.contains(*item))
+      .filter(|item| {
+        !self.world.sources.iter().any(|source| {
+          source.item == **item && (!source.exhausted || source.stockpile.count(**item) > 0)
+        })
+      })
+      .map(|item| item.to_string())
+      .collect();
     LivenessSummary {
       tick: self.world.tick,
       deployed_sources: self
@@ -1935,6 +1953,7 @@ impl GameState {
       power_links: self.world.generator_power_lines.len(),
       power_line_cells: self.world.power_lines.len(),
       stranded_products,
+      unsuppliable_inputs,
     }
   }
 
@@ -2573,6 +2592,29 @@ mod tests {
       .liveness_summary()
       .stranded_products
       .contains(&"iron_bars".to_string()));
+  }
+
+  #[test]
+  fn liveness_names_an_input_nothing_in_this_world_can_supply() {
+    let mut state = GameState::new(
+      ContentDatabase::starter(),
+      factory_content::BUILDING_DEPLOYMENT_SCENARIO,
+    )
+    .unwrap();
+    for _ in 0..20 {
+      state.advance_without_snapshot();
+    }
+    // The warehouse lands by tick 5, then the iron-bars factory waits on ore
+    // from a world with no source at all.
+    let liveness = state.liveness_summary();
+    assert_eq!(vec!["iron_ore".to_string()], liveness.unsuppliable_inputs);
+    assert!(liveness.stranded_products.is_empty());
+  }
+
+  #[test]
+  fn an_input_a_source_mines_is_never_unsuppliable() {
+    let state = GameState::new(ContentDatabase::starter(), IRON_BARS_SCENARIO).unwrap();
+    assert!(state.liveness_summary().unsuppliable_inputs.is_empty());
   }
 
   #[test]
