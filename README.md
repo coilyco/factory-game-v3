@@ -29,16 +29,14 @@ just play
 
 ## Deployment
 
-Source CI builds the repo-root Dockerfile and publishes
-`ghcr.io/coilyco/factory-game-v3:<full-source-sha>` on every push to `main`
-(`build-publish`, COI-3102). Forgejo published the earlier images until 2026-11-01.
-The image packages the Trunk-built Wasm bundle behind unprivileged nginx.
-`coilyco/deploy` owns the public chart and rollout.
+Source CI builds the repo-root Dockerfile and uploads its web root as the `site`
+artifact on every push to `main` (`build-site`, COI-4985). The image packages the
+Trunk-built Wasm bundle behind unprivileged nginx. `coilyco/deploy` publishes the
+artifact to S3, served at https://factory.coilyco.dev/.
 
 Validate the image locally:
 
 ```bash
-just check-publish
 just image-build
 ```
 

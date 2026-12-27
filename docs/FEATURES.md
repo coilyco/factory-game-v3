@@ -20,8 +20,8 @@ What `factory-game-v3` currently ships.
 - **Deployment radars and remote coal plants**.
 - **50x50 world and sustained operation**.
 - **Scenario fixtures and liveness** - fixture catalog and a liveness field that flags stranded products.
-- **Web image publication** - `build-publish` pushes the git-sha image to
-  `ghcr.io/coilyco/factory-game-v3` on every main push (COI-3102).
+- **Site artifact** - `build-site` uploads the web image's web root on every main push, and
+  `coilyco/deploy` publishes it to S3 (COI-4985).
 - **Validation** - `just test` runs pre-commit and the Rust workspace tests, and CI runs the same check through `scripts/test-gate.sh`.
 
 ## See also
