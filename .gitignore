@@ -2,3 +2,4 @@ target/
 crates/factory_shell/dist/
 
 .DS_Store
+site-artifact/
