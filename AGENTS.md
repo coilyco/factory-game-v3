@@ -14,7 +14,7 @@ This repo is the factory-game-v3 Rust/Bevy factory game. The Unity-to-Rust migra
 
 ## Project shape
 
-- `scripts/` holds the test gate, the Trunk web build, and the trusted image publisher. `Dockerfile` and `nginx.conf` build and serve the browser bundle.
+- `scripts/` holds the test gate, the Trunk web build, and the site artifact staging. `Dockerfile` and `nginx.conf` build and serve the browser bundle.
 - `README.md`, `AGENTS.md`, `docs/FEATURES.md`, and the `justfile` are the repo-local baseline trio plus command surface.
 
 ## Repo boundaries
@@ -44,13 +44,12 @@ repo keeps its proofs.
 
 - Route dev commands through `just`.
 - `just test` is the gate: the pre-commit baseline plus the Rust workspace tests, under a bounded timeout. CI calls `bash scripts/test-gate.sh` directly.
-- `just cargo-run` runs a headless scenario, `play` the compact loop over line-oriented JSON, `shell-run` the native viewer, `shell-serve` and `shell-build-web` the browser bundle, `image-build` and `check-publish` the deploy surface, `v2-liveness` the sustained-operation proof.
+- `just cargo-run` runs a headless scenario, `play` the compact loop over line-oriented JSON, `shell-run` the native viewer, `shell-serve` and `shell-build-web` the browser bundle, `image-build` the deploy surface, `v2-liveness` the sustained-operation proof.
 - Enumerate the full set in the [`justfile`](justfile), and add a verb there before invoking it.
 
 ## Validation
 
-- Run `just image-build` when changing the web image or publish workflow.
-- Run `just check-publish` when changing the OCI publisher.
+- Run `just image-build` when changing the web image or the `build-site` workflow.
 - Keep [README.md](README.md), this file, and [docs/FEATURES.md](docs/FEATURES.md) in sync when the repo surface changes.
 
 ## Safety
@@ -66,11 +65,11 @@ repo keeps its proofs.
 
 ## Release
 
-- Source CI publishes the Bevy/Wasm web image to
-  `ghcr.io/coilyco/factory-game-v3:<full-source-sha>` on every push to `main`. This
-  public repo holds no cluster credentials (COI-3096).
-- `coilyco/deploy` owns rollout and the public ingress, and pulls the image from GHCR.
-- Land image and workflow changes together so the deploy contract stays complete.
+- Source CI uploads the web root of the Bevy/Wasm image as the `site` artifact on every
+  push to `main` (`build-site`). This public repo holds no cluster or S3 credentials.
+- `coilyco/deploy` publishes the artifact to S3 hourly, and `coilyco/infrastructure` owns the
+  bucket and the `factory.coilyco.dev` CloudFront host (COI-4985).
+- Land Dockerfile and `build-site` changes together so the artifact contract stays complete.
 
 ## Agent rules
 
