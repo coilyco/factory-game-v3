@@ -60,7 +60,7 @@ repo keeps its proofs.
 ## Cross-repo contracts
 
 - Keep baseline exclusions narrow and documented.
-- The catalog pre-commit hooks are authored in `coilyco-flight-deck/agentic-os`. Fix a validator there rather than working around it here.
+- The catalog pre-commit hooks are authored in `coilyco/agentic-os`. Fix a validator there rather than working around it here.
 - Use the shared agentic-os conventions when the repo adopts a new managed-repo surface.
 
 ## Release
